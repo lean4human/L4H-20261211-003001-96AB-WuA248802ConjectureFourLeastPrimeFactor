@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At index zero the expression is eleven. At every natural index the expression is at least eleven, so the least prime factor has its usual positive composite-or-prime input.",
+      "clause": "sequence-definition",
+      "conclusion": "The expression on the left of the equality has exactly the least-prime-factor meaning of the OEIS entry name at line 154.",
+      "definitions": "Nat.minFac is the natural least prime factor. The inner power is two raised to the index, with two added to the exponent of the outer power and three added afterward.",
+      "dependencies": "Natural exponentiation and Nat.minFac are available from Mathlib. The sequence definition assumes no conjecture concerning the least prime factor.",
+      "hypotheses": "The definition is unconditional. Its use in the target is subject to the three index exclusions in the fourth conjecture.",
+      "nonvacuity": "The target uses index twenty-six when the parameter is zero. This natural index satisfies all three exclusions.",
+      "quantifiers": "The term is defined for every nonnegative sequence index, and the target evaluates it at the index determined by each natural parameter.",
+      "scope_and_credit": "OEIS A248802 was entered by Arkadiusz Wesolowski in 2014. Chai Wah Wu supplied the separately numbered fourth conjecture in the October 2019 comments.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The parameter zero gives index twenty-six. The universal binder preserves zero and arbitrarily large natural parameters.",
+      "clause": "universal-progression",
+      "conclusion": "Every admissible parameter is required to have the least prime factor specified by the final equality. The implication has the original direction.",
+      "definitions": "The local variable k is the sequence index equal to fifty-eight times n plus twenty-six, matching the source progression.",
+      "dependencies": "The local definition of the index is arithmetic in naturals. The statement needs only the index coverage conditions and the sequence definition.",
+      "hypotheses": "The union exclusion applies to this computed index. Each following implication negates membership in one of the three independently defined domains.",
+      "nonvacuity": "Twenty-six differs from the first three progression offsets by twenty-four, ten and four respectively. None of these differences is divisible by its corresponding step.",
+      "quantifiers": "The Lean universal binder ranges over all natural numbers, including zero, as required by the source condition on the progression parameter.",
+      "scope_and_credit": "The progression and the conditional universal form come from Wu’s separately numbered fourth conjecture at OEIS source line 202.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Parameter zero belongs to the first progression and defines index two. The Lean membership formula includes that boundary value.",
+      "clause": "first-exclusion",
+      "conclusion": "The final equality is demanded only when this exclusion and the other two exclusions hold, as specified by the original conjecture.",
+      "definitions": "The first set comprises exactly indices equal to ten times its natural parameter plus two, as in source line 193.",
+      "dependencies": "The first conjecture supplies its domain through arithmetic on natural numbers. Its asserted least factor is unnecessary to express coverage.",
+      "hypotheses": "Negated existential membership in this set expresses the first exclusion of the fourth conjecture, irrespective of the value of the sequence on that set.",
+      "nonvacuity": "At the fourth progression parameter zero the computed index is twenty-six. Its difference of twenty-four from two excludes first-domain membership.",
+      "quantifiers": "The existential binder uses an independent natural parameter for membership in the first domain, including parameter zero.",
+      "scope_and_credit": "The domain is taken from Wu’s first conjecture in the same October 2019 contribution and serves as a hypothesis of the independently stated fourth conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The parameter zero is allowed in the second domain and gives sixteen. Parameter one is excluded by the explicit remainder restriction.",
+      "clause": "second-exclusion",
+      "conclusion": "With the other exclusions, the negated conjunction restricts the index at which the fourth conjecture requires the exact least factor.",
+      "definitions": "The index is thirty-six times the parameter plus sixteen. The conjunction with the remainder condition defines exactly the displayed second domain.",
+      "dependencies": "The modulo-five inequality is a natural remainder condition from the source. It can be evaluated independently of any least-factor equality.",
+      "hypotheses": "Negating the entire existential conjunction excludes exactly covered indices. The display and Lean both apply the congruence to the membership parameter.",
+      "nonvacuity": "At index twenty-six the difference from sixteen is ten, which is indivisible by thirty-six. The second membership existential therefore fails.",
+      "quantifiers": "The second membership test ranges over all natural parameters, retaining the requirement that their remainder upon division by five differs from one.",
+      "scope_and_credit": "The restriction is copied from Wu’s second conjecture at line 196, which determines the coverage of the fourth conjecture at line 202.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Parameter zero gives the progression index twenty-two but fails the remainder condition. Parameter one passes the remainder condition and gives index one hundred and six.",
+      "clause": "third-exclusion",
+      "conclusion": "The third exclusion joins the first two in the antecedent of the fourth conjecture, leaving the exact least-factor conclusion intact.",
+      "definitions": "The progression is eighty-four times the parameter plus twenty-two, with the displayed nonzero remainder restriction matching the natural modulo operation.",
+      "dependencies": "The membership predicate depends on natural equality and modulo five, with no proof of the third conjecture required for its interpretation.",
+      "hypotheses": "The negation applies to existence of a parameter satisfying both the progression equality and the remainder restriction, exactly excluding the third set.",
+      "nonvacuity": "At index twenty-six the difference from twenty-two is four, which is indivisible by eighty-four, so the third domain cannot contain that index.",
+      "quantifiers": "The third membership test uses its own natural parameter and admits precisely those parameters whose remainder upon division by five is nonzero.",
+      "scope_and_credit": "The third conjecture at source line 199 explicitly gives this restricted progression. Wu’s fourth conjecture refers to its coverage in line 202.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The natural parameter zero is eligible, and the original comments record the value at index twenty-six among the examples at line 163.",
+      "clause": "least-factor-equality",
+      "conclusion": "The required equality to one thousand three hundred ninety-nine is exact. It entails both divisibility by that prime and exclusion of smaller prime divisors.",
+      "definitions": "The left side is the natural least prime factor of the exact nested power at the index defined by the progression.",
+      "dependencies": "The target uses Mathlib natural arithmetic and least prime factor. The pinned external proof uses a separate import environment and is cited as prior work.",
+      "hypotheses": "The antecedent removes precisely the union of the three earlier coverage sets. No additional prime-factor premise, bound, or omitted condition appears.",
+      "nonvacuity": "Eligibility at parameter zero follows from the arithmetic tests for all three sets. This verifies that the universal implication has genuine instances.",
+      "quantifiers": "The equality occurs inside the universal natural quantifier and after all three conditional hypotheses, and therefore holds for every eligible index.",
+      "scope_and_credit": "Chai Wah Wu proposed the exact equality in 2019. Ralf Stephan reported the result in 2026. The fixed AlphaProof Nexus file linked by the OEIS entry contains its proof in the final theorem.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6dde3bcf6cf8a2e178d286b433e772910a6cf0baac2d53624dc28131eca90052",
+  "repository": "lean4human/L4H-20261211-003001-96AB-WuA248802ConjectureFourLeastPrimeFactor",
+  "reviewer_operation": "site-review-ZUeDAKNnlZJ_zZ0GOCMxidM5-aC6e0SXfYQegjFeCk4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen Original statement and Definitions and assumptions account for the OEIS sequence definition at line 154, the universal natural parameter and fourth progression at line 202, the three exclusion sets at lines 193, 196 and 199, and the exact least prime factor conclusion. The target’s three successive implications are equivalent to a single implication from the conjunction of nonmembership conditions. The subsequent proof report at line 214 and the linked fixed proof supply historical credit.",
+  "source_digest": "bc7dad58810e5330663d0fc2ee42e193911a7f17ffc9a6860fe163ca13c52d05",
+  "target_id": "proposition"
+}
