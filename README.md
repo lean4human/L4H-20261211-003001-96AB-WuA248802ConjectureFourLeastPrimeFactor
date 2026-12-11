@@ -32,9 +32,9 @@ Location: OEIS A248802, fourth conjecture in Chai Wah Wu’s comments dated Octo
 
 Registration kind: `open-question`
 
-Chai Wah Wu posed the conjecture in 2019. Ralf Stephan’s May 26, 2026 comment reports the proof by an autonomous AI agent and points to the paper by George Tsoukalas and coauthors and the linked Lean files.
+Chai Wah Wu proposed the fourth conjecture in OEIS A248802 on October 21, 2019. Ralf Stephan reported an autonomous AI proof on May 26, 2026. The linked fixed AlphaProof Nexus file contains the proof of the fourth conjecture.
 
-Previous manuscript commit: `2a54f4f1d5a69e25c525bfff3cd22b9f70d9676f`
+Previous manuscript commit: `e72a0542a2f8ea2c7984f7f7581a862f165ad39f`
 
 ## 中文题面
 
