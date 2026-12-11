@@ -31,3 +31,23 @@ The portal freezes the statement below and registers the exact [Lean target](../
     \end{aligned}
     $$
     The exclusions apply to the sequence index. The parameter of each progression ranges over all nonnegative integers subject to its displayed conditions.
+
+## Source attribution
+
+Authors: Chai Wah Wu
+
+Location: OEIS A248802, fourth conjecture in Chai Wah Wu’s comments dated October 21, 2019. The definition is in the entry name and the preceding three conjectures specify the excluded index sets.
+
+Registration kind: `open-question`
+
+Chai Wah Wu posed the conjecture in 2019. Ralf Stephan’s May 26, 2026 comment reports the proof by an autonomous AI agent and points to the paper by George Tsoukalas and coauthors and the linked Lean files.
+
+Previous manuscript commit: `2a54f4f1d5a69e25c525bfff3cd22b9f70d9676f`
+
+## 中文题面
+
+对每个非负整数 $k$，令 $a(k)$ 为 $2^{2^k+2}+3$ 的最小素因子。证明对每个非负整数 $n$，若 $58n+26\notin D_1\cup D_2\cup D_3$，则
+$$
+a(58n+26)=1399.
+$$
+OEIS 条目记载，这一猜想后来已获证明。
