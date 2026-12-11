@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-003001-96AB-WuA248802ConjectureFourLeastPrimeFactor",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Let $a(k)$ be the least prime factor of $2^{2^k+2}+3$ for each nonnegative integer $k$. Show that for every nonnegative integer $n$, if $58n+26\\notin D_1\\cup D_2\\cup D_3$, then\n$$\na(58n+26)=1399.\n$$\nThe OEIS entry records a subsequent proof of this conjecture.",
+          "title": "Wu’s fourth least prime factor conjecture for OEIS A248802",
+          "value": "Formalize the exact least prime factor on the progression left after excluding the index sets of the first three conjectures. The two congruence restrictions determine which indices are excluded."
+        },
+        "zh": {
+          "statement": "对每个非负整数 $k$，令 $a(k)$ 为 $2^{2^k+2}+3$ 的最小素因子。证明对每个非负整数 $n$，若 $58n+26\\notin D_1\\cup D_2\\cup D_3$，则\n$$\na(58n+26)=1399.\n$$\nOEIS 条目记载，这一猜想后来已获证明。",
+          "title": "Wu 关于 OEIS A248802 最小素因子的第 4 猜想",
+          "value": "形式化排除前三个猜想覆盖范围后等差数列各项的精确最小素因子。两个同余限制决定哪些下标应予排除。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Chai Wah Wu"
+        ],
+        "locator": "OEIS A248802, fourth conjecture in Chai Wah Wu’s comments dated October 21, 2019. The definition is in the entry name and the preceding three conjectures specify the excluded index sets.",
+        "path": "README.md",
+        "prior_credit": "Chai Wah Wu posed the conjecture in 2019. Ralf Stephan’s May 26, 2026 comment reports the proof by an autonomous AI agent and points to the paper by George Tsoukalas and coauthors and the linked Lean files.",
+        "revision": "2a54f4f1d5a69e25c525bfff3cd22b9f70d9676f",
+        "sha256": "93da09594d2af380ce317641e812ccef9eb88bdac8691e9b2d1880599becd945"
+      },
+      "state": "preparing",
+      "target_digest": "940c6d9d172d366e21114815e09e55928cc869da07468a6704939ed0024fb28c"
+    }
+  }
 }
