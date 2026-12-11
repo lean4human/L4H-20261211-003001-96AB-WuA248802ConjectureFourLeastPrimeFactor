@@ -11,7 +11,7 @@
   "schema": "mathesis.paper-targets.v1",
   "targets": {
     "proposition": {
-      "kind": "written-result",
+      "kind": "open-question",
       "reading": {
         "en": {
           "statement": "Let $a(k)$ be the least prime factor of $2^{2^k+2}+3$ for each nonnegative integer $k$. Show that for every nonnegative integer $n$, if $58n+26\\notin D_1\\cup D_2\\cup D_3$, then\n$$\na(58n+26)=1399.\n$$\nThe OEIS entry records a subsequent proof of this conjecture.",
@@ -31,8 +31,8 @@
         "locator": "OEIS A248802, fourth conjecture in Chai Wah Wu’s comments dated October 21, 2019. The definition is in the entry name and the preceding three conjectures specify the excluded index sets.",
         "path": "README.md",
         "prior_credit": "Chai Wah Wu posed the conjecture in 2019. Ralf Stephan’s May 26, 2026 comment reports the proof by an autonomous AI agent and points to the paper by George Tsoukalas and coauthors and the linked Lean files.",
-        "revision": "2a54f4f1d5a69e25c525bfff3cd22b9f70d9676f",
-        "sha256": "93da09594d2af380ce317641e812ccef9eb88bdac8691e9b2d1880599becd945"
+        "revision": "e72a0542a2f8ea2c7984f7f7581a862f165ad39f",
+        "sha256": "d8c082641f1f41d8bcd9685b5093d999466f4a86cf35231647fa7902aacba3fc"
       },
       "state": "preparing",
       "target_digest": "940c6d9d172d366e21114815e09e55928cc869da07468a6704939ed0024fb28c"
