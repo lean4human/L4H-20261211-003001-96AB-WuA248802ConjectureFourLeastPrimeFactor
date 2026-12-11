@@ -24,6 +24,30 @@
           "value": "形式化排除前三个猜想覆盖范围后等差数列各项的精确最小素因子。两个同余限制决定哪些下标应予排除。"
         }
       },
+      "review": {
+        "boundary_cases": "The universal parameter zero is included. The second coverage domain allows its own parameter zero and excludes remainder one modulo five. The third excludes all parameters with remainder zero modulo five, including zero.",
+        "correspondence": {
+          "conclusion": "The required result is the exact least prime factor equality to 1399 for each index satisfying the exclusions.",
+          "correspondence": "The frozen manuscript and Lean target represent the same natural-number sequence, progression, independently bound membership parameters, exclusions, and conditional equality as the dated original conjecture.",
+          "definitions": "The sequence entry name at line 154 defines the least prime factor of the nested power plus three. The preceding three conjectures at lines 193, 196 and 199 supply the precise coverage sets.",
+          "hypotheses": "The index is fifty-eight times the universal natural parameter plus twenty-six. The three exclusions negate independent existential natural membership conditions, preserving the two restrictions modulo five.",
+          "reviewer": "site-review-ZUeDAKNnlZJ_zZ0GOCMxidM5-aC6e0SXfYQegjFeCk4",
+          "scope": "The target is the complete separately numbered fourth conjecture in Wu’s October 2019 OEIS contribution. Ralf Stephan reported a later autonomous AI proof in May 2026. The final theorem of the pinned Google DeepMind AlphaProof Nexus file has the same scope and proves the positive direction.",
+          "source_statement": "OEIS A248802 line 202 states Wu’s fourth conjecture for all nonnegative progression parameters outside the domains of the first three conjectures."
+        },
+        "dependencies": "The target imports Mathlib and uses natural exponentiation, arithmetic, modulo, and the natural least prime factor. The earlier conjectures determine coverage sets through their explicit hypotheses.",
+        "domains": "All progression parameters and sequence indices are nonnegative integers, represented by Nat. Each existential membership binder is independent.",
+        "evidence": {
+          "audit_sha256": "51a90e83af31b7151510d68f9771cb7a8dfae98ce443a77dacf340ae3d5bfa2c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6dde3bcf6cf8a2e178d286b433e772910a6cf0baac2d53624dc28131eca90052"
+        },
+        "nonvacuity": "At universal parameter zero, the index is twenty-six. Its differences from the first three offsets are twenty-four, ten and four. These are indivisible by ten, thirty-six and eighty-four respectively, hence all three exclusions hold.",
+        "preparer": "site-publication-cb1ff25c28801b0a1c32b1ac5fdd3168f4857c0e",
+        "reviewer": "site-review-ZUeDAKNnlZJ_zZ0GOCMxidM5-aC6e0SXfYQegjFeCk4",
+        "source_sha256": "bc7dad58810e5330663d0fc2ee42e193911a7f17ffc9a6860fe163ca13c52d05",
+        "target_digest": "940c6d9d172d366e21114815e09e55928cc869da07468a6704939ed0024fb28c"
+      },
       "source": {
         "authors": [
           "Chai Wah Wu"
@@ -34,7 +58,7 @@
         "revision": "cb1ff25c28801b0a1c32b1ac5fdd3168f4857c0e",
         "sha256": "bc7dad58810e5330663d0fc2ee42e193911a7f17ffc9a6860fe163ca13c52d05"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "940c6d9d172d366e21114815e09e55928cc869da07468a6704939ed0024fb28c"
     }
   }

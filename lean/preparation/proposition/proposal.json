@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a(k)$ be the least prime factor of $2^{2^k+2}+3$ for each nonnegative integer $k$.",
+      "id": "sequence-definition",
+      "lean_fragment": "Nat.minFac (2 ^ (2 ^ k + 2) + 3)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that for every nonnegative integer $n$, if $58n+26\\notin D_1\\cup D_2\\cup D_3$, then",
+      "id": "universal-progression",
+      "lean_fragment": "∀ n : ℕ,\n    let k := 58 * n + 26",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "D_1 &= \\{10m+2 \\mid m \\in \\mathbb{Z}_{\\ge 0}\\},",
+      "id": "first-exclusion",
+      "lean_fragment": "(¬ ∃ m : ℕ, k = 10 * m + 2) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "D_2 &= \\{36m+16 \\mid m \\in \\mathbb{Z}_{\\ge 0},\\ m \\not\\equiv 1 \\pmod{5}\\},",
+      "id": "second-exclusion",
+      "lean_fragment": "(¬ ∃ m : ℕ, k = 36 * m + 16 ∧ m % 5 ≠ 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "D_3 &= \\{84m+22 \\mid m \\in \\mathbb{Z}_{\\ge 0},\\ m \\not\\equiv 0 \\pmod{5}\\}.",
+      "id": "third-exclusion",
+      "lean_fragment": "(¬ ∃ m : ℕ, k = 84 * m + 22 ∧ m % 5 ≠ 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(58n+26)=1399.",
+      "id": "least-factor-equality",
+      "lean_fragment": "Nat.minFac (2 ^ (2 ^ k + 2) + 3) = 1399",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cb1ff25c28801b0a1c32b1ac5fdd3168f4857c0e",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the full fourth conjecture over natural parameters, preserves both residue restrictions in the excluded index sets, and requires the exact least prime factor to be one thousand three hundred ninety-nine.",
+      "credit": "Chai Wah Wu proposed the fourth conjecture in the OEIS A248802 comments dated October 21, 2019. Arkadiusz Wesolowski supplied the 2014 sequence entry. Ralf Stephan reported the autonomous AI proof on May 26, 2026 and pointed to the Tsoukalas paper and the linked Lean files. The pinned Google DeepMind AlphaProof Nexus Lean file gives the proof of the fourth conjecture in its final theorem.",
+      "motivation": "The sequence takes the least prime factor after raising two to a power and adding three. The exponent is two plus two raised to the sequence index. Wu asks for the exact least prime factor along the fourth progression after excluding the index sets of the first three conjectures.",
+      "statement": "Let $a(k)$ be the least prime factor of $2^{2^k+2}+3$ for each nonnegative integer $k$. Show that for every nonnegative integer $n$, if $58n+26\\notin D_1\\cup D_2\\cup D_3$, then\n$$\na(58n+26)=1399.\n$$\nThe OEIS entry records a subsequent proof of this conjecture.",
+      "title": "Wu’s fourth least prime factor conjecture for OEIS A248802"
+    },
+    "zh": {
+      "contribution": "形式化保留原题全部非负整数参数、三个覆盖域及其中两个模五余数限制，要求每个合格下标对应整数的最小素因子恰为一千三百九十九。",
+      "credit": "Chai Wah Wu 于 2019 年 10 月 21 日在 OEIS A248802 评论中提出第 4 猜想。Arkadiusz Wesolowski 于 2014 年提供该数列条目。Ralf Stephan 于 2026 年 5 月 26 日报告自主人工智能代理给出了证明，并指向 Tsoukalas 等人的论文和所链 Lean 文件。Google DeepMind 的 AlphaProof Nexus 固定版 Lean 文件在末尾定理中给出第 4 猜想的证明。",
+      "motivation": "将二的下标次幂加二，作为二的外层幂的指数，再加三并取最小素因子，即得到数列的对应项。第 4 猜想询问第四条等差下标上排除前三个猜想覆盖范围后的精确最小素因子。",
+      "statement": "对每个非负整数 $k$，令 $a(k)$ 为 $2^{2^k+2}+3$ 的最小素因子。证明对每个非负整数 $n$，若 $58n+26\\notin D_1\\cup D_2\\cup D_3$，则\n$$\na(58n+26)=1399.\n$$\nOEIS 条目记载，这一猜想后来已获证明。",
+      "title": "Wu 关于 OEIS A248802 最小素因子的第 4 猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-003001-96AB-WuA248802ConjectureFourLeastPrimeFactor",
+  "review_scope": {
+    "boundary_cases": "The universal parameter zero is included. The second coverage domain allows its own parameter zero and excludes remainder one modulo five. The third excludes all parameters with remainder zero modulo five, including zero.",
+    "correspondence": {
+      "conclusion": "The required result is the exact least prime factor equality to 1399 for each index satisfying the exclusions.",
+      "correspondence": "The frozen manuscript and Lean target represent the same natural-number sequence, progression, independently bound membership parameters, exclusions, and conditional equality as the dated original conjecture.",
+      "definitions": "The sequence entry name at line 154 defines the least prime factor of the nested power plus three. The preceding three conjectures at lines 193, 196 and 199 supply the precise coverage sets.",
+      "hypotheses": "The index is fifty-eight times the universal natural parameter plus twenty-six. The three exclusions negate independent existential natural membership conditions, preserving the two restrictions modulo five.",
+      "reviewer": "site-review-ZUeDAKNnlZJ_zZ0GOCMxidM5-aC6e0SXfYQegjFeCk4",
+      "scope": "The target is the complete separately numbered fourth conjecture in Wu’s October 2019 OEIS contribution. Ralf Stephan reported a later autonomous AI proof in May 2026. The final theorem of the pinned Google DeepMind AlphaProof Nexus file has the same scope and proves the positive direction.",
+      "source_statement": "OEIS A248802 line 202 states Wu’s fourth conjecture for all nonnegative progression parameters outside the domains of the first three conjectures."
+    },
+    "dependencies": "The target imports Mathlib and uses natural exponentiation, arithmetic, modulo, and the natural least prime factor. The earlier conjectures determine coverage sets through their explicit hypotheses.",
+    "domains": "All progression parameters and sequence indices are nonnegative integers, represented by Nat. Each existential membership binder is independent.",
+    "nonvacuity": "At universal parameter zero, the index is twenty-six. Its differences from the first three offsets are twenty-four, ten and four. These are indivisible by ten, thirty-six and eighty-four respectively, hence all three exclusions hold.",
+    "preparer": "site-publication-cb1ff25c28801b0a1c32b1ac5fdd3168f4857c0e",
+    "reviewer": "site-review-ZUeDAKNnlZJ_zZ0GOCMxidM5-aC6e0SXfYQegjFeCk4",
+    "source_sha256": "bc7dad58810e5330663d0fc2ee42e193911a7f17ffc9a6860fe163ca13c52d05",
+    "target_digest": "940c6d9d172d366e21114815e09e55928cc869da07468a6704939ed0024fb28c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Chai Wah Wu"
+    ],
+    "locator": "OEIS A248802, fourth conjecture in Chai Wah Wu’s comments dated October 21, 2019. The definition is in the entry name and the preceding three conjectures specify the excluded index sets.",
+    "path": "README.md",
+    "prior_credit": "Chai Wah Wu proposed the fourth conjecture in OEIS A248802 on October 21, 2019. Ralf Stephan reported an autonomous AI proof on May 26, 2026. The linked fixed AlphaProof Nexus file contains the proof of the fourth conjecture.",
+    "revision": "cb1ff25c28801b0a1c32b1ac5fdd3168f4857c0e",
+    "sha256": "bc7dad58810e5330663d0fc2ee42e193911a7f17ffc9a6860fe163ca13c52d05"
+  },
+  "source_digest": "bc7dad58810e5330663d0fc2ee42e193911a7f17ffc9a6860fe163ca13c52d05",
+  "sources": {
+    "README.md": {
+      "sha256": "bc7dad58810e5330663d0fc2ee42e193911a7f17ffc9a6860fe163ca13c52d05"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    let k := 58 * n + 26\n    (¬ ∃ m : ℕ, k = 10 * m + 2) →\n    (¬ ∃ m : ℕ, k = 36 * m + 16 ∧ m % 5 ≠ 1) →\n    (¬ ∃ m : ℕ, k = 84 * m + 22 ∧ m % 5 ≠ 0) →\n    Nat.minFac (2 ^ (2 ^ k + 2) + 3) = 1399\n",
+    "state": "preparing",
+    "target_digest": "940c6d9d172d366e21114815e09e55928cc869da07468a6704939ed0024fb28c"
+  },
+  "target_id": "proposition"
+}
